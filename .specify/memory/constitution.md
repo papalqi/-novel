@@ -1,50 +1,202 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: INITIAL → 1.0.0
+- New constitution created from template
+- Principles defined:
+  1. 中文优先 (Chinese-First Communication)
+  2. 可扩展架构 (Extensible Architecture)
+  3. 可观测性优先 (Observability-First)
+  4. 用户体验至上 (User Experience Priority)
+  5. AI集成标准 (AI Integration Standards)
+- Templates status:
+  ✅ plan-template.md - Constitution Check section aligns with governance
+  ✅ spec-template.md - Requirements sections align with UX principle
+  ✅ tasks-template.md - Task organization supports extensibility
+  ⚠ Command files - Should use Chinese in future iterations
+- Follow-up TODOs:
+  - Consider updating command file templates to use Chinese
+  - Add Chinese localization guidelines as project grows
+-->
 
-## Core Principles
+# 小说编辑器项目宪法
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原则
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 中文优先 (Chinese-First Communication)
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+所有项目交流、文档、代码注释和用户界面必须优先使用中文。这包括:
+- 规范文档、设计文档、任务列表使用中文编写
+- 代码注释使用中文解释业务逻辑和复杂实现
+- 用户界面文本全部使用中文
+- 错误信息和日志输出支持中文
+- Git提交信息使用中文描述变更内容
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**例外情况**: 代码本身(变量名、函数名、类名)遵循英文命名规范以保持跨平台兼容性和技术生态系统的互操作性。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**理由**: 本项目服务于中文小说创作者,使用中文可以消除语言障碍,提升团队协作效率和用户理解度。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### II. 可扩展架构 (Extensible Architecture)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+系统必须采用插件化、模块化的架构设计,确保强大的可扩展性:
+- 核心功能与扩展功能明确分离
+- 提供清晰的插件接口和扩展点
+- 卡片类型(人物卡、地点卡、物品卡等)支持运行时扩展
+- AI功能通过适配器模式支持多种AI服务提供商
+- 编辑器功能通过插件系统支持第三方扩展
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**测试标准**: 新增卡片类型或AI操作不需要修改核心代码,仅通过配置或插件即可实现。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**理由**: 用户需求强调"极强的扩展性",插件化架构可以在不破坏核心功能的前提下持续演进。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### III. 可观测性优先 (Observability-First)
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+系统必须内建完善的日志和诊断能力:
+- 所有模块输出结构化日志(包含模块名、时间戳、日志级别、操作上下文)
+- 日志信息必须能够清晰定位问题(文件路径、行号、调用栈)
+- 关键操作(AI调用、文件保存、卡片链接解析)必须记录详细日志
+- 错误日志包含足够的上下文信息用于问题重现
+- 提供日志查看和过滤工具供用户和开发者使用
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**日志级别规范**:
+- ERROR: 导致功能失败的错误
+- WARN: 潜在问题但不影响功能
+- INFO: 关键操作的正常流程
+- DEBUG: 详细的调试信息
+
+**理由**: 用户需求明确要求"输出log什么的能清楚的定位问题",完善的可观测性是快速排查问题的基础。
+
+### IV. 用户体验至上 (User Experience Priority)
+
+界面设计和交互必须遵循简约、优雅的设计原则:
+- UI遵循苹果风格设计语言(简洁、一致、直观)
+- 交互响应迅速,长时操作提供进度反馈
+- 核心写作流程不被打断(悬浮卡片预览、自动保存)
+- 跨平台体验一致(Windows和macOS)
+- 错误提示友好且提供可行的解决方案
+
+**性能标准**:
+- 卡片悬浮预览响应 < 200ms
+- 自动保存触发延迟 < 2s
+- 10万字文档编辑无明显卡顿
+- AI操作提供实时进度反馈
+
+**理由**: 编辑器是创作工具,流畅的用户体验直接影响创作效率和用户满意度。
+
+### V. AI集成标准 (AI Integration Standards)
+
+AI功能必须遵循统一的集成规范:
+- 所有AI操作通过统一的接口层调用
+- 支持多种AI服务提供商(OpenAI、Anthropic等)的适配器
+- AI请求和响应必须记录完整日志(包含token使用量)
+- 提供AI操作的超时控制和错误降级机制
+- AI生成内容必须可追溯(保留生成参数和上下文)
+
+**降级策略**:
+- AI服务不可用时,编辑器基本功能仍可正常使用
+- AI操作失败时,提供清晰的错误信息和重试机制
+- 离线模式下,禁用AI功能但不影响写作和编辑
+
+**理由**: AI是本编辑器的核心差异化功能,统一的集成标准确保功能的可靠性和可维护性。
+
+## 开发流程规范
+
+### 功能开发流程
+
+1. **规范先行**: 使用 `/speckit.specify` 创建功能规范
+2. **设计确认**: 使用 `/speckit.plan` 完成技术设计
+3. **任务分解**: 使用 `/speckit.tasks` 生成实现任务
+4. **迭代实现**: 按用户故事优先级(P1→P2→P3→P4)依次实现
+5. **质量检查**: 使用 `/speckit.analyze` 验证一致性
+
+### 代码审查要求
+
+- 所有代码变更必须包含中文注释说明变更原因
+- 新增扩展点必须在架构文档中记录
+- AI集成代码必须包含错误处理和日志记录
+- UI变更必须通过跨平台测试(Windows和macOS)
+
+### 测试策略
+
+- 核心功能必须有自动化测试覆盖
+- 插件接口必须有集成测试验证
+- AI功能必须有模拟测试(避免依赖真实API)
+- 跨平台功能必须在目标平台上验证
+
+## 质量标准
+
+### 性能要求
+
+- 编辑器启动时间 < 3秒
+- 文件加载时间(10万字) < 1秒
+- 卡片预览响应时间 < 200ms
+- 自动保存不阻塞编辑操作
+
+### 可靠性要求
+
+- 自动保存确保零数据丢失
+- AI操作失败不影响已编辑内容
+- 异常情况下应用可正常关闭并恢复
+- 日志文件不占用过多磁盘空间(自动轮转)
+
+### 可维护性要求
+
+- 每个模块职责清晰,边界明确
+- 核心逻辑与UI层分离
+- 配置项集中管理,支持运行时修改
+- 日志输出结构化,便于分析和监控
+
+## 技术约束
+
+### 跨平台要求
+
+- 应用必须同时支持Windows 10/11和macOS 11+
+- 使用跨平台框架(如Electron、Tauri等)确保一致体验
+- 平台特定功能(如系统菜单)需适配两个平台
+
+### AI服务依赖
+
+- 不强制依赖特定AI服务提供商
+- 支持用户配置自己的API密钥
+- 提供AI服务的费用估算和使用量监控
+- 敏感数据(API密钥)必须加密存储
+
+### 数据存储
+
+- 项目文件使用本地文件系统存储
+- 支持项目的导入和导出
+- 配置和设置使用标准位置(遵循操作系统规范)
+- 考虑未来的云同步扩展能力
+
+## 治理规则
+
+### 宪法权威
+
+本宪法是项目的最高指导原则,所有开发决策必须符合宪法要求。当出现冲突时:
+1. 宪法原则优先于临时需求
+2. 需求必须调整以符合核心原则
+3. 如确需违反原则,必须经过团队讨论并记录豁免理由
+
+### 修订流程
+
+宪法修订需要:
+1. 明确说明修订原因和影响范围
+2. 评估对现有代码和流程的影响
+3. 制定迁移计划(如需要)
+4. 更新相关模板和文档
+5. 记录在宪法的修订历史中
+
+### 合规检查
+
+- 每个Pull Request必须通过宪法合规检查
+- `/speckit.plan` 命令包含"Constitution Check"环节
+- 违反宪法原则的代码将不被接受
+- 定期进行架构审查,确保系统演进符合宪法要求
+
+### 版本控制
+
+宪法采用语义化版本控制:
+- **MAJOR版本**: 移除或重新定义核心原则(向后不兼容)
+- **MINOR版本**: 新增原则或重大扩充现有指导
+- **PATCH版本**: 澄清说明、修正错别字、微调措辞
+
+**版本**: 1.0.0 | **批准日期**: 2025-11-07 | **最后修订**: 2025-11-07

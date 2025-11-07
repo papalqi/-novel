@@ -1,0 +1,69 @@
+appId: com.noveleditor.app
+productName: Novel Editor
+copyright: Copyright © 2025 Novel Editor Team
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - package.json
+  - node_modules/**/*
+
+# Windows配置
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ${productName}
+  include: build/installer.nsh
+
+# macOS配置
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.productivity
+  icon: build/icon.icns
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  artifactName: ${productName}-${version}.${ext}
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+  title: ${productName} ${version}
+
+# 自动更新配置(可选)
+publish:
+  provider: generic
+  url: https://your-update-server.com/releases/
+
+# 额外资源
+extraResources:
+  - from: "resources"
+    to: "resources"
+    filter:
+      - "**/*"
+
+# 压缩
+compression: normal
