@@ -133,18 +133,18 @@
 
 ### 实现 User Story 3
 
-- [ ] T056 [P] [US3] 实现大纲CRUD IPC处理器src/main/ipc/outline-handlers.ts(outline:create、outline:update、outline:delete)
-- [ ] T057 [P] [US3] 实现大纲关联IPC处理器src/main/ipc/outline-handlers.ts(outline:attach-chapter、outline:detach-chapter)
-- [ ] T058 [US3] 创建大纲状态管理src/renderer/stores/outline-store.ts(树结构、展开/折叠状态)
-- [ ] T059 [US3] 实现大纲节点组件src/renderer/components/outline/OutlineNode.tsx(递归渲染、拖拽重排)
-- [ ] T060 [US3] 实现大纲树组件src/renderer/components/outline/OutlineTree.tsx(树视图、添加/删除节点)
-- [ ] T061 [US3] 实现章节-大纲关联UI src/renderer/components/outline/ChapterAttachment.tsx(下拉选择、关联显示)
-- [ ] T062 [US3] 在章节编辑器添加大纲信息显示src/renderer/components/editor/OutlineIndicator.tsx(当前章节所属大纲节点)
-- [ ] T063 [US3] 实现大纲编辑对话框src/renderer/components/outline/OutlineEditor.tsx(节点标题、描述、状态)
-- [ ] T064 [US3] 实现大纲视图布局src/renderer/components/outline/OutlinePanel.tsx(左侧面板、章节映射高亮)
-- [ ] T065 [US3] 添加大纲数据验证src/shared/utils/validation.ts(循环引用检测、层级限制10层)
-- [ ] T066 [US3] 实现大纲导航逻辑(点击节点 → 显示关联章节列表 → 快速跳转)
-- [ ] T067 [US3] 添加大纲操作日志(创建、更新、删除、章节挂载事件)
+- [x] T056 [P] [US3] 实现大纲CRUD IPC处理器src/main/ipc/outline-handlers.ts(outline:create、outline:update、outline:delete)
+- [x] T057 [P] [US3] 实现大纲关联IPC处理器src/main/ipc/outline-handlers.ts(outline:attach-chapter、outline:detach-chapter)
+- [x] T058 [US3] 创建大纲状态管理src/renderer/stores/outline-store.ts(树结构、展开/折叠状态)
+- [x] T059 [US3] 实现大纲节点组件src/renderer/components/outline/OutlineNode.tsx(递归渲染、拖拽重排)
+- [x] T060 [US3] 实现大纲树组件src/renderer/components/outline/OutlineTree.tsx(树视图、添加/删除节点)
+- [x] T061 [US3] 实现章节-大纲关联UI src/renderer/components/outline/ChapterAttachment.tsx(下拉选择、关联显示)
+- [x] T062 [US3] 在章节编辑器添加大纲信息显示src/renderer/components/editor/OutlineIndicator.tsx(当前章节所属大纲节点)
+- [x] T063 [US3] 实现大纲编辑对话框src/renderer/components/outline/OutlineEditor.tsx(节点标题、描述、状态)
+- [x] T064 [US3] 实现大纲视图布局src/renderer/components/outline/OutlinePanel.tsx(左侧面板、章节映射高亮)
+- [x] T065 [US3] 添加大纲数据验证src/shared/utils/validation.ts(循环引用检测、层级限制10层)
+- [x] T066 [US3] 实现大纲导航逻辑(点击节点 → 显示关联章节列表 → 快速跳转)
+- [x] T067 [US3] 添加大纲操作日志(创建、更新、删除、章节挂载事件)
 
 **检查点**: 所有用户故事(1、2、3)应独立功能 - 写作 + 卡片 + 大纲完整
 

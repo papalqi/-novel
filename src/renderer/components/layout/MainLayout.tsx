@@ -6,6 +6,7 @@ import React, { useState, useEffect } from 'react';
 import Sidebar from './Sidebar';
 import MarkdownEditor from '../editor/MarkdownEditor';
 import CardLibrary from '../cards/CardLibrary';
+import OutlinePanel from '../outline/OutlinePanel';
 import IPCClient from '../../services/ipc-client';
 import { PROJECT_OPEN, CHAPTER_READ } from '../../../shared/constants/ipc-channels';
 import { useEditorStore } from '../../stores/editor-store';
@@ -13,7 +14,7 @@ import { useProjectStore } from '../../stores/project-store';
 import { useAutoSave } from '../../hooks/useAutoSave';
 import type { NovelProject } from '../../../shared/types/project';
 
-type ViewMode = 'editor' | 'cards';
+type ViewMode = 'editor' | 'cards' | 'outline';
 
 interface MainLayoutProps {
   projectId: string;
@@ -107,6 +108,19 @@ function MainLayout({ projectId, onCloseProject }: MainLayoutProps) {
               编辑器
             </button>
             <button
+              onClick={() => setViewMode('outline')}
+              style={{
+                padding: '6px 12px',
+                backgroundColor: viewMode === 'outline' ? '#007aff' : '#f5f5f7',
+                color: viewMode === 'outline' ? '#ffffff' : '#1d1d1f',
+                borderRadius: '6px',
+                fontSize: '13px',
+                cursor: 'pointer'
+              }}
+            >
+              大纲
+            </button>
+            <button
               onClick={() => setViewMode('cards')}
               style={{
                 padding: '6px 12px',
@@ -135,6 +149,11 @@ function MainLayout({ projectId, onCloseProject }: MainLayoutProps) {
               <MarkdownEditor chapter={currentChapter} onContentChange={handleContentChange} />
             </main>
           </>
+        )}
+        {viewMode === 'outline' && (
+          <main style={{ flex: 1, overflow: 'hidden', backgroundColor: '#ffffff' }}>
+            <OutlinePanel projectId={projectId} />
+          </main>
         )}
         {viewMode === 'cards' && (
           <main style={{ flex: 1, overflow: 'hidden', backgroundColor: '#ffffff' }}>
