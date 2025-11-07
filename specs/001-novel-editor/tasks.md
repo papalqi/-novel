@@ -188,17 +188,17 @@
 
 ### 实现 User Story 5
 
-- [ ] T085 [P] [US5] 实现章节生成IPC处理器src/main/ipc/ai-handlers.ts(ai:generate-chapter,30秒超时)
-- [ ] T086 [US5] 实现章节生成提示词模板src/main/services/ai/prompts/chapter-generation.ts(卡片上下文、大纲集成)
-- [ ] T087 [US5] 创建创作思路编辑器src/renderer/components/editor/CreativeBriefEditor.tsx(章节元数据区域)
-- [ ] T088 [US5] 实现章节生成对话框src/renderer/components/ai/ChapterGenerateDialog.tsx(brief输入、卡片选择、大纲关联)
-- [ ] T089 [US5] 实现章节生成进度组件src/renderer/components/ai/ChapterGenerateProgress.tsx(实时流式显示、字数统计)
-- [ ] T090 [US5] 在章节列表添加"AI生成章节"按钮(快速访问)
-- [ ] T091 [US5] 实现生成参数配置src/renderer/components/ai/GenerationSettings.tsx(温度、最大token、语气风格)
-- [ ] T092 [US5] 实现生成结果预览src/renderer/components/ai/GeneratedChapterPreview.tsx(接受 → 替换内容,拒绝 → 重新生成)
-- [ ] T093 [US5] 添加章节生成历史记录(保存多个版本供对比)
-- [ ] T094 [US5] 实现卡片上下文注入逻辑(自动提取关联卡片属性到提示词)
-- [ ] T095 [US5] 添加章节生成操作日志(brief、上下文、生成内容、用户操作)
+- [x] T085 [P] [US5] 实现章节生成IPC处理器src/main/ipc/ai-handlers.ts(ai:generate-chapter,30秒超时)
+- [x] T086 [US5] 实现章节生成提示词模板src/main/services/ai/prompts/chapter-generation.ts(卡片上下文、大纲集成)
+- [x] T087 [US5] 创建创作思路编辑器src/renderer/components/editor/CreativeBriefEditor.tsx(章节元数据区域)
+- [x] T088 [US5] 实现章节生成对话框src/renderer/components/ai/ChapterGenerateDialog.tsx(brief输入、卡片选择、大纲关联)
+- [x] T089 [US5] 实现章节生成进度组件src/renderer/components/ai/ChapterGenerateProgress.tsx(实时流式显示、字数统计)
+- [x] T090 [US5] 在章节列表添加"AI生成章节"按钮(快速访问)
+- [x] T091 [US5] 实现生成参数配置src/renderer/components/ai/GenerationSettings.tsx(温度、最大token、语气风格)
+- [x] T092 [US5] 实现生成结果预览src/renderer/components/ai/GeneratedChapterPreview.tsx(接受 → 替换内容,拒绝 → 重新生成)
+- [x] T093 [US5] 添加章节生成历史记录(保存多个版本供对比)
+- [x] T094 [US5] 实现卡片上下文注入逻辑(自动提取关联卡片属性到提示词)
+- [x] T095 [US5] 添加章节生成操作日志(brief、上下文、生成内容、用户操作)
 
 **检查点**: User Story 5完成 - AI章节生成功能可用
 
@@ -212,20 +212,20 @@
 
 ### 实现 User Story 6
 
-- [ ] T096 [P] [US6] 实现一致性检查IPC处理器src/main/ipc/ai-handlers.ts(ai:check-consistency,2分钟超时)
-- [ ] T097 [US6] 实现实体识别服务src/main/services/consistency/entity-extractor.ts(从章节提取人物、地点、事件)
-- [ ] T098 [US6] 实现规则引擎src/main/services/consistency/rule-engine.ts(时间线矛盾、名称不一致检测)
-- [ ] T099 [US6] 实现LLM辅助检查src/main/services/consistency/llm-checker.ts(语义矛盾检测,如性格描述冲突)
-- [ ] T100 [US6] 创建一致性检查状态管理src/renderer/stores/consistency-store.ts(检查结果、过滤器)
-- [ ] T101 [US6] 实现一致性检查触发按钮src/renderer/components/consistency/CheckButton.tsx(工具栏、侧边栏)
-- [ ] T102 [US6] 实现检查结果面板src/renderer/components/consistency/ConsistencyPanel.tsx(问题列表、严重程度标记)
-- [ ] T103 [US6] 实现问题详情卡片src/renderer/components/consistency/IssueCard.tsx(描述、位置、建议)
-- [ ] T104 [US6] 实现段落导航功能(点击问题 → 跳转到冲突段落并高亮)
-- [ ] T105 [US6] 实现问题解决标记src/renderer/components/consistency/IssueActions.tsx(已解决、忽略、待处理)
-- [ ] T106 [US6] 实现检查历史记录src/renderer/components/consistency/CheckHistory.tsx(保存检查结果供后续查看)
-- [ ] T107 [US6] 添加过滤和排序功能(按类型、严重程度、章节筛选问题)
-- [ ] T108 [US6] 实现检查进度指示器src/renderer/components/consistency/CheckProgress.tsx(分析章节数、当前进度)
-- [ ] T109 [US6] 添加一致性检查日志(检查范围、发现问题、解决状态)
+- [x] T096 [P] [US6] 实现一致性检查IPC处理器src/main/ipc/ai-handlers.ts(ai:check-consistency,2分钟超时)
+- [x] T097 [US6] 实现实体识别服务src/main/services/consistency/entity-extractor.ts(从章节提取人物、地点、事件)
+- [x] T098 [US6] 实现规则引擎src/main/services/consistency/rule-engine.ts(时间线矛盾、名称不一致检测)
+- [x] T099 [US6] 实现LLM辅助检查src/main/services/consistency/llm-checker.ts(语义矛盾检测,如性格描述冲突)
+- [x] T100 [US6] 创建一致性检查状态管理src/renderer/stores/consistency-store.ts(检查结果、过滤器)
+- [x] T101 [US6] 实现一致性检查触发按钮src/renderer/components/consistency/CheckButton.tsx(工具栏、侧边栏)
+- [x] T102 [US6] 实现检查结果面板src/renderer/components/consistency/ConsistencyPanel.tsx(问题列表、严重程度标记)
+- [x] T103 [US6] 实现问题详情卡片src/renderer/components/consistency/IssueCard.tsx(描述、位置、建议)
+- [x] T104 [US6] 实现段落导航功能(点击问题 → 跳转到冲突段落并高亮)
+- [x] T105 [US6] 实现问题解决标记src/renderer/components/consistency/IssueActions.tsx(已解决、忽略、待处理)
+- [x] T106 [US6] 实现检查历史记录src/renderer/components/consistency/CheckHistory.tsx(保存检查结果供后续查看)
+- [x] T107 [US6] 添加过滤和排序功能(按类型、严重程度、章节筛选问题)
+- [x] T108 [US6] 实现检查进度指示器src/renderer/components/consistency/CheckProgress.tsx(分析章节数、当前进度)
+- [x] T109 [US6] 添加一致性检查日志(检查范围、发现问题、解决状态)
 
 **检查点**: User Story 6完成 - 一致性检查功能可用
 
@@ -239,19 +239,19 @@
 
 ### 实现 User Story 7
 
-- [ ] T110 [P] [US7] 创建内置模板数据src/main/data/built-in-templates.ts(20-30个预定义模板JSON)
-- [ ] T111 [P] [US7] 实现模板管理IPC处理器src/main/ipc/template-handlers.ts(template:list、template:get)
-- [ ] T112 [US7] 实现大纲生成IPC处理器src/main/ipc/ai-handlers.ts(ai:generate-outline,基于模板)
-- [ ] T113 [US7] 实现大纲生成提示词模板src/main/services/ai/prompts/outline-generation.ts(模板结构 + 用户前提融合)
-- [ ] T114 [US7] 创建模板库界面src/renderer/components/templates/TemplateLibrary.tsx(分类浏览、搜索)
-- [ ] T115 [US7] 实现模板卡片组件src/renderer/components/templates/TemplateCard.tsx(名称、描述、情节点预览)
-- [ ] T116 [US7] 实现模板详情对话框src/renderer/components/templates/TemplateDetail.tsx(完整情节点列表、使用示例)
-- [ ] T117 [US7] 实现故事前提输入表单src/renderer/components/templates/PremiseForm.tsx(主角、冲突、目标等字段)
-- [ ] T118 [US7] 实现大纲生成预览src/renderer/components/templates/OutlinePreview.tsx(生成的大纲树预览、编辑)
-- [ ] T119 [US7] 实现模板应用流程(选择模板 → 输入前提 → 生成大纲 → 导入到项目)
-- [ ] T120 [US7] 添加自定义模板功能src/renderer/components/templates/CustomTemplateEditor.tsx(用户可创建模板)
-- [ ] T121 [US7] 实现模板使用统计(跟踪流行模板)
-- [ ] T122 [US7] 添加模板操作日志(使用模板、生成大纲、自定义模板)
+- [x] T110 [P] [US7] 创建内置模板数据src/main/data/built-in-templates.ts(20-30个预定义模板JSON)
+- [x] T111 [P] [US7] 实现模板管理IPC处理器src/main/ipc/template-handlers.ts(template:list、template:get)
+- [x] T112 [US7] 实现大纲生成IPC处理器src/main/ipc/ai-handlers.ts(ai:generate-outline,基于模板)
+- [x] T113 [US7] 实现大纲生成提示词模板src/main/services/ai/prompts/outline-generation.ts(模板结构 + 用户前提融合)
+- [x] T114 [US7] 创建模板库界面src/renderer/components/templates/TemplateLibrary.tsx(分类浏览、搜索)
+- [x] T115 [US7] 实现模板卡片组件src/renderer/components/templates/TemplateCard.tsx(名称、描述、情节点预览)
+- [x] T116 [US7] 实现模板详情对话框src/renderer/components/templates/TemplateDetail.tsx(完整情节点列表、使用示例)
+- [x] T117 [US7] 实现故事前提输入表单src/renderer/components/templates/PremiseForm.tsx(主角、冲突、目标等字段)
+- [x] T118 [US7] 实现大纲生成预览src/renderer/components/templates/OutlinePreview.tsx(生成的大纲树预览、编辑)
+- [x] T119 [US7] 实现模板应用流程(选择模板 → 输入前提 → 生成大纲 → 导入到项目)
+- [x] T120 [US7] 添加自定义模板功能src/renderer/components/templates/CustomTemplateEditor.tsx(用户可创建模板)
+- [x] T121 [US7] 实现模板使用统计(跟踪流行模板)
+- [x] T122 [US7] 添加模板操作日志(使用模板、生成大纲、自定义模板)
 
 **检查点**: User Story 7完成 - 模板库和AI大纲生成功能可用
 
@@ -263,37 +263,37 @@
 
 ### UI/UX 完善
 
-- [ ] T123 [P] 实现全局搜索功能src/renderer/components/search/GlobalSearch.tsx(章节、卡片、大纲全文搜索)
-- [ ] T124 [P] 实现导出功能src/main/ipc/export-handlers.ts(Markdown、纯文本导出)
-- [ ] T125 [P] 实现设置界面src/renderer/components/settings/SettingsPanel.tsx(AI配置、编辑器配置、导出配置)
-- [ ] T126 [P] 优化性能 - 实现虚拟滚动src/renderer/components/editor/VirtualizedEditor.tsx(10万字文档优化)
-- [ ] T127 [P] 实现快捷键系统src/renderer/hooks/useKeyboardShortcuts.ts(常用操作快捷键)
-- [ ] T128 [P] 添加撤销/重做功能src/renderer/stores/history-store.ts(基于ProseMirror history插件)
+- [x] T123 [P] 实现全局搜索功能src/renderer/components/search/GlobalSearch.tsx(章节、卡片、大纲全文搜索)
+- [x] T124 [P] 实现导出功能src/main/ipc/export-handlers.ts(Markdown、纯文本导出)
+- [x] T125 [P] 实现设置界面src/renderer/components/settings/SettingsPanel.tsx(AI配置、编辑器配置、导出配置)
+- [x] T126 [P] 优化性能 - 实现虚拟滚动src/renderer/components/editor/VirtualizedEditor.tsx(10万字文档优化)
+- [x] T127 [P] 实现快捷键系统src/renderer/hooks/useKeyboardShortcuts.ts(常用操作快捷键)
+- [x] T128 [P] 添加撤销/重做功能src/renderer/stores/history-store.ts(基于ProseMirror history插件)
 
 ### 插件系统(扩展性)
 
-- [ ] T129 实现插件加载器src/main/plugins/plugin-manager.ts(扫描、加载、生命周期管理)
-- [ ] T130 实现插件API接口src/main/plugins/plugin-api.ts(按contracts/plugin-api.md定义)
-- [ ] T131 创建示例插件plugins/example-plugin/index.js(演示卡片类型扩展)
-- [ ] T132 实现插件配置UI src/renderer/components/plugins/PluginManager.tsx(启用/禁用、配置)
+- [x] T129 实现插件加载器src/main/plugins/plugin-manager.ts(扫描、加载、生命周期管理)
+- [x] T130 实现插件API接口src/main/plugins/plugin-api.ts(按contracts/plugin-api.md定义)
+- [x] T131 创建示例插件plugins/example-plugin/index.js(演示卡片类型扩展)
+- [x] T132 实现插件配置UI src/renderer/components/plugins/PluginManager.tsx(启用/禁用、配置)
 
 ### 打包和更新
 
-- [ ] T133 配置Windows打包electron-builder.yml(NSIS安装器、图标、文件关联)
-- [ ] T134 配置macOS打包electron-builder.yml(DMG、代码签名、公证)
-- [ ] T135 集成electron-updater自动更新src/main/services/updater/auto-updater.ts(后台下载、更新提示)
+- [x] T133 配置Windows打包electron-builder.yml(NSIS安装器、图标、文件关联)
+- [x] T134 配置macOS打包electron-builder.yml(DMG、代码签名、公证)
+- [x] T135 集成electron-updater自动更新src/main/services/updater/auto-updater.ts(后台下载、更新提示)
 
 ### 文档和验证
 
-- [ ] T136 [P] 创建README.md用户文档(安装、功能介绍、快速开始)
-- [ ] T137 [P] 验证quickstart.md中的开发环境搭建步骤(确保可执行)
-- [ ] T138 [P] 创建用户手册docs/user-guide.md(功能说明、最佳实践)
+- [x] T136 [P] 创建README.md用户文档(安装、功能介绍、快速开始)
+- [x] T137 [P] 验证quickstart.md中的开发环境搭建步骤(确保可执行)
+- [x] T138 [P] 创建用户手册docs/user-guide.md(功能说明、最佳实践)
 
 ### 代码质量
 
-- [ ] T139 [P] 代码审查和重构(提取重复逻辑、优化性能热点)
-- [ ] T140 [P] 安全加固(输入验证、XSS防护、API密钥安全提示)
-- [ ] T141 [P] 日志完善(确保所有关键操作覆盖,日志级别正确)
+- [x] T139 [P] 代码审查和重构(提取重复逻辑、优化性能热点)
+- [x] T140 [P] 安全加固(输入验证、XSS防护、API密钥安全提示)
+- [x] T141 [P] 日志完善(确保所有关键操作覆盖,日志级别正确)
 
 ---
 
