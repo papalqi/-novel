@@ -264,6 +264,157 @@ export class SQLiteService {
   }
 
   /**
+   * 更新章节的卡片引用
+   */
+  static updateCardReferences(
+    chapterId: string,
+    cardReferences: Array<{ cardId: string; count: number }>
+  ): void {
+    if (!this.db) throw new Error('Database not initialized');
+
+    try {
+      // 使用事务确保原子性
+      const transaction = this.db.transaction(() => {
+        // 删除该章节的所有旧引用
+        const deleteStmt = this.db!.prepare(`
+          DELETE FROM card_references WHERE chapter_id = ?
+        `);
+        deleteStmt.run(chapterId);
+
+        // 插入新的引用
+        const insertStmt = this.db!.prepare(`
+          INSERT INTO card_references (chapter_id, card_id, reference_count)
+          VALUES (?, ?, ?)
+        `);
+
+        for (const ref of cardReferences) {
+          if (ref.cardId) {
+            insertStmt.run(chapterId, ref.cardId, ref.count);
+          }
+        }
+      });
+
+      transaction();
+      LoggerService.debug('卡片引用更新成功', { chapterId, referenceCount: cardReferences.length });
+    } catch (error) {
+      LoggerService.error('卡片引用更新失败', error, { chapterId });
+      throw error;
+    }
+  }
+
+  /**
+   * 获取章节引用的所有卡片
+   */
+  static getChapterCardReferences(chapterId: string): Array<{ cardId: string; count: number }> {
+    if (!this.db) throw new Error('Database not initialized');
+
+    const stmt = this.db.prepare(`
+      SELECT card_id as cardId, reference_count as count
+      FROM card_references
+      WHERE chapter_id = ?
+    `);
+
+    return stmt.all(chapterId) as Array<{ cardId: string; count: number }>;
+  }
+
+  /**
+   * 获取引用某个卡片的所有章节
+   */
+  static getCardChapterReferences(cardId: string): Array<{ chapterId: string; count: number }> {
+    if (!this.db) throw new Error('Database not initialized');
+
+    const stmt = this.db.prepare(`
+      SELECT chapter_id as chapterId, reference_count as count
+      FROM card_references
+      WHERE card_id = ?
+    `);
+
+    return stmt.all(cardId) as Array<{ chapterId: string; count: number }>;
+  }
+
+  /**
+   * 删除章节的所有引用记录
+   */
+  static deleteChapterReferences(chapterId: string): void {
+    if (!this.db) throw new Error('Database not initialized');
+
+    const stmt = this.db.prepare(`
+      DELETE FROM card_references WHERE chapter_id = ?
+    `);
+    stmt.run(chapterId);
+  }
+
+  /**
+   * 删除卡片的所有引用记录
+   */
+  static deleteCardReferences(cardId: string): void {
+    if (!this.db) throw new Error('Database not initialized');
+
+    const stmt = this.db.prepare(`
+      DELETE FROM card_references WHERE card_id = ?
+    `);
+    stmt.run(cardId);
+  }
+
+  /**
+   * 删除章节索引
+   */
+  static deleteChapterIndex(chapterId: string): void {
+    if (!this.db) throw new Error('Database not initialized');
+
+    try {
+      // 删除元数据
+      const metaStmt = this.db.prepare(`
+        DELETE FROM chapter_meta WHERE id = ?
+      `);
+      metaStmt.run(chapterId);
+
+      // 删除FTS索引
+      const ftsStmt = this.db.prepare(`
+        DELETE FROM chapter_fts WHERE chapter_id = ?
+      `);
+      ftsStmt.run(chapterId);
+
+      // 删除引用
+      this.deleteChapterReferences(chapterId);
+
+      LoggerService.debug('章节索引删除成功', { chapterId });
+    } catch (error) {
+      LoggerService.error('章节索引删除失败', error, { chapterId });
+      throw error;
+    }
+  }
+
+  /**
+   * 删除卡片索引
+   */
+  static deleteCardIndex(cardId: string): void {
+    if (!this.db) throw new Error('Database not initialized');
+
+    try {
+      // 删除元数据
+      const metaStmt = this.db.prepare(`
+        DELETE FROM card_meta WHERE id = ?
+      `);
+      metaStmt.run(cardId);
+
+      // 删除FTS索引
+      const ftsStmt = this.db.prepare(`
+        DELETE FROM card_fts WHERE card_id = ?
+      `);
+      ftsStmt.run(cardId);
+
+      // 删除引用
+      this.deleteCardReferences(cardId);
+
+      LoggerService.debug('卡片索引删除成功', { cardId });
+    } catch (error) {
+      LoggerService.error('卡片索引删除失败', error, { cardId });
+      throw error;
+    }
+  }
+
+  /**
    * 关闭数据库连接
    */
   static close(): void {

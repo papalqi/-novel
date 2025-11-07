@@ -124,6 +124,7 @@ export function registerCardHandlers() {
       LoggerService.info('删除卡片请求', { cardId: req.cardId });
 
       await FileService.deleteCard(req.projectId, req.cardId);
+      SQLiteService.deleteCardIndex(req.cardId);
 
       LoggerService.info('卡片删除成功', { cardId: req.cardId });
       return createSuccessResponse({ deleted: true });

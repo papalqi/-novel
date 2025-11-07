@@ -112,14 +112,14 @@
 - [x] T045 [P] [US2] 实现SkillCard组件src/renderer/components/cards/SkillCard.tsx(显示技能属性)
 - [x] T046 [US2] 创建卡片库管理界面src/renderer/components/cards/CardLibrary.tsx(卡片列表、筛选、新建)
 - [x] T047 [US2] 实现卡片编辑对话框src/renderer/components/cards/CardEditor.tsx(表单、属性编辑、验证)
-- [ ] T048 [US2] 实现卡片链接ProseMirror节点src/renderer/components/editor/card-link-node.ts(自定义节点类型、双括号解析)
-- [ ] T049 [US2] 实现卡片链接输入插件src/renderer/components/editor/card-link-input-plugin.ts([[语法触发自动完成)
-- [ ] T050 [US2] 实现卡片悬浮预览组件src/renderer/components/editor/CardLinkPopup.tsx(Popover定位、卡片详情显示)
-- [ ] T051 [US2] 实现卡片链接高亮渲染src/renderer/components/editor/card-link-decoration.ts(颜色区分、移除括号显示)
+- [x] T048 [US2] 实现卡片链接ProseMirror节点src/renderer/components/editor/card-link-node.ts(自定义节点类型、双括号解析)
+- [x] T049 [US2] 实现卡片链接输入插件src/renderer/components/editor/card-link-input-plugin.ts([[语法触发自动完成)
+- [x] T050 [US2] 实现卡片悬浮预览组件src/renderer/components/editor/CardLinkPopup.tsx(Popover定位、卡片详情显示)
+- [x] T051 [US2] 实现卡片链接高亮渲染src/renderer/components/editor/card-link-decoration.ts(颜色区分、移除括号显示)
 - [x] T052 [US2] 实现useCardLink Hook src/renderer/hooks/useCardLink.ts(卡片引用追踪、悬停状态)
-- [ ] T053 [US2] 更新Markdown解析器src/shared/utils/markdown-parser.ts(识别[[CardName]]语法)
-- [ ] T054 [US2] 更新SQLite索引src/main/services/storage/sqlite-service.ts(card_references表维护)
-- [ ] T055 [US2] 添加卡片操作日志(创建、更新、删除、链接解析事件)
+- [x] T053 [US2] 更新Markdown解析器src/shared/utils/markdown-parser.ts(识别[[CardName]]语法)
+- [x] T054 [US2] 更新SQLite索引src/main/services/storage/sqlite-service.ts(card_references表维护)
+- [x] T055 [US2] 添加卡片操作日志(创建、更新、删除、链接解析事件)
 
 **检查点**: 此时User Stories 1和2应同时独立工作 - 基础写作 + 卡片系统完整
 

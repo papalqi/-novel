@@ -10,6 +10,7 @@ import LoggerService from '../services/logger/winston-logger';
 import { createSuccessResponse, createErrorResponse } from '../../shared/types/ipc';
 import type { Chapter } from '../../shared/types/chapter';
 import { CHAPTER_CREATE, CHAPTER_READ, CHAPTER_UPDATE, CHAPTER_DELETE } from '../../shared/constants/ipc-channels';
+import { extractCardReferences } from '../../shared/utils/markdown-parser';
 
 /**
  * 提取纯文本内容用于索引
@@ -127,8 +128,28 @@ export function registerChapterHandlers() {
         chapter.content = req.updates.content;
         const plainText = extractPlainText(req.updates.content);
         chapter.wordCount = countWords(plainText);
+
+        // 提取卡片引用
+        const cardReferences = extractCardReferences(req.updates.content);
+        chapter.linkedCardIds = Array.from(new Set(cardReferences.map((ref) => ref.cardId).filter(Boolean))) as string[];
+
         // 更新索引
         SQLiteService.indexChapter(chapter, plainText);
+
+        // 更新卡片引用索引
+        const refCounts = new Map<string, number>();
+        cardReferences.forEach((ref) => {
+          if (ref.cardId) {
+            refCounts.set(ref.cardId, (refCounts.get(ref.cardId) || 0) + 1);
+          }
+        });
+        const refArray = Array.from(refCounts.entries()).map(([cardId, count]) => ({ cardId, count }));
+        SQLiteService.updateCardReferences(chapter.id, refArray);
+
+        LoggerService.debug('卡片引用已更新', {
+          chapterId: req.chapterId,
+          cardCount: chapter.linkedCardIds.length
+        });
       }
       if (req.updates.creativeBrief !== undefined) chapter.creativeBrief = req.updates.creativeBrief;
       if (req.updates.outlineNodeId !== undefined) chapter.outlineNodeId = req.updates.outlineNodeId;
@@ -162,6 +183,7 @@ export function registerChapterHandlers() {
       LoggerService.info('删除章节请求', { chapterId: req.chapterId });
 
       await FileService.deleteChapter(req.projectId, req.chapterId);
+      SQLiteService.deleteChapterIndex(req.chapterId);
 
       LoggerService.info('章节删除成功', { chapterId: req.chapterId });
       return createSuccessResponse({ deleted: true });
