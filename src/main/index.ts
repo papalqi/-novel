@@ -59,6 +59,7 @@ app.whenReady().then(async () => {
   const { default: SQLiteService } = await import('./services/storage/sqlite-service');
   const { registerProjectHandlers } = await import('./ipc/project-handlers');
   const { registerChapterHandlers } = await import('./ipc/chapter-handlers');
+  const { registerCardHandlers } = await import('./ipc/card-handlers');
 
   await FileService.initialize();
   SQLiteService.initialize();
@@ -66,6 +67,7 @@ app.whenReady().then(async () => {
   // 注册IPC处理器
   registerProjectHandlers();
   registerChapterHandlers();
+  registerCardHandlers();
 
   createMainWindow();
 
