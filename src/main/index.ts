@@ -61,6 +61,7 @@ app.whenReady().then(async () => {
   const { registerChapterHandlers } = await import('./ipc/chapter-handlers');
   const { registerCardHandlers } = await import('./ipc/card-handlers');
   const { registerOutlineHandlers } = await import('./ipc/outline-handlers');
+  const { registerAIHandlers } = await import('./ipc/ai-handlers');
 
   await FileService.initialize();
   SQLiteService.initialize();
@@ -70,6 +71,7 @@ app.whenReady().then(async () => {
   registerChapterHandlers();
   registerCardHandlers();
   registerOutlineHandlers();
+  registerAIHandlers();
 
   createMainWindow();
 
