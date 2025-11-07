@@ -9,6 +9,11 @@ import { createSuccessResponse, createErrorResponse } from '../../shared/types/i
 import { OpenAIAdapter } from '../services/ai/openai-adapter';
 import { AnthropicAdapter } from '../services/ai/anthropic-adapter';
 import type { AIService } from '../services/ai/ai-service';
+import { buildChapterGenerationPrompt } from '../services/ai/prompts/chapter-generation';
+import { extractEntities } from '../services/consistency/entity-extractor';
+import { runRuleEngine } from '../services/consistency/rule-engine';
+import { runSemanticCheck } from '../services/consistency/llm-checker';
+import type { Card, OutlineNode, Chapter } from '../../shared/types/models';
 import {
   AI_EXPAND,
   AI_CONDENSE,
@@ -163,18 +168,68 @@ export function registerAIHandlers() {
       _event,
       req: {
         projectId: string;
-        prompt: string;
-        context?: string;
+        brief: string;
+        cardIds?: string[];
+        outlineNodeId?: string;
+        previousChapters?: string[];
+        style?: {
+          tone?: string;
+          pov?: string;
+          length?: 'short' | 'medium' | 'long';
+        };
       }
     ) => {
       try {
-        LoggerService.info('AI生成章节请求', { prompt: req.prompt });
+        LoggerService.info('AI生成章节请求', { brief: req.brief });
+
+        // 加载项目数据
+        const project = await FileService.loadProject(req.projectId);
+
+        // 加载关联的卡片
+        let cards: Card[] = [];
+        if (req.cardIds && req.cardIds.length > 0) {
+          cards = await Promise.all(
+            req.cardIds.map(async (cardId) => {
+              try {
+                return await FileService.loadCard(req.projectId, cardId);
+              } catch (error) {
+                LoggerService.warn(`无法加载卡片 ${cardId}`, error);
+                return null;
+              }
+            })
+          ).then((results) => results.filter((c): c is Card => c !== null));
+        }
+
+        // 查找大纲节点
+        let outlineNode: OutlineNode | undefined;
+        if (req.outlineNodeId && project.outline) {
+          const findNode = (node: OutlineNode, id: string): OutlineNode | undefined => {
+            if (node.id === id) return node;
+            for (const child of node.children || []) {
+              const found = findNode(child, id);
+              if (found) return found;
+            }
+            return undefined;
+          };
+          outlineNode = findNode(project.outline, req.outlineNodeId);
+        }
+
+        // 构建生成上下文
+        const prompt = buildChapterGenerationPrompt({
+          brief: req.brief,
+          cards,
+          outlineNode,
+          previousChapters: req.previousChapters,
+          style: req.style,
+        });
 
         const aiService = await getAIService(req.projectId);
-        const result = await aiService.generateChapter(req.prompt, req.context);
+        const result = await aiService.generateChapter(prompt);
 
         LoggerService.info('AI生成章节完成', {
           outputLength: result.content.length,
+          cardCount: cards.length,
+          hasOutline: !!outlineNode,
           tokens: result.usage?.totalTokens,
         });
 
@@ -193,24 +248,93 @@ export function registerAIHandlers() {
       _event,
       req: {
         projectId: string;
-        text: string;
-        references: any[];
+        chapterIds?: string[];
+        useAI?: boolean;
       }
     ) => {
       try {
-        LoggerService.info('AI一致性检查请求', { textLength: req.text.length, refCount: req.references.length });
+        LoggerService.info('一致性检查请求', { chapterIds: req.chapterIds, useAI: req.useAI });
 
-        const aiService = await getAIService(req.projectId);
-        const result = await aiService.checkConsistency(req.text, req.references);
+        // 加载项目数据
+        const project = await FileService.loadProject(req.projectId);
 
-        LoggerService.info('AI一致性检查完成', {
-          tokens: result.usage?.totalTokens,
+        // 确定要检查的章节
+        const chapterIdsToCheck = req.chapterIds || project.chapters.map((c) => c.id);
+
+        // 加载章节内容
+        const chapters = await Promise.all(
+          chapterIdsToCheck.map(async (id) => {
+            try {
+              const chapter = await FileService.loadChapter(req.projectId, id);
+              return {
+                id: chapter.id,
+                title: chapter.title,
+                content: chapter.content,
+              };
+            } catch (error) {
+              LoggerService.warn(`无法加载章节 ${id}`, error);
+              return null;
+            }
+          })
+        ).then((results) =>
+          results.filter((c): c is { id: string; title: string; content: string } => c !== null)
+        );
+
+        // 加载所有卡片
+        const cards = await Promise.all(
+          project.chapters
+            .flatMap((c) => c.cards || [])
+            .filter((id, index, self) => self.indexOf(id) === index) // 去重
+            .map(async (cardId) => {
+              try {
+                return await FileService.loadCard(req.projectId, cardId);
+              } catch (error) {
+                return null;
+              }
+            })
+        ).then((results) => results.filter((c): c is Card => c !== null));
+
+        // 1. 提取实体
+        const { entities } = extractEntities(chapters, cards);
+
+        // 2. 运行规则引擎
+        const ruleIssues = runRuleEngine(entities);
+
+        LoggerService.info('规则引擎检查完成', { issueCount: ruleIssues.length });
+
+        let semanticIssues: any[] = [];
+
+        // 3. 如果启用AI，运行语义检查
+        if (req.useAI) {
+          try {
+            const aiService = await getAIService(req.projectId);
+            semanticIssues = await runSemanticCheck(aiService, { chapters, cards });
+            LoggerService.info('AI语义检查完成', { issueCount: semanticIssues.length });
+          } catch (error) {
+            LoggerService.warn('AI语义检查失败，继续使用规则引擎结果', error);
+          }
+        }
+
+        // 合并问题
+        const allIssues = [...ruleIssues, ...semanticIssues];
+
+        LoggerService.info('一致性检查完成', {
+          totalIssues: allIssues.length,
+          ruleIssues: ruleIssues.length,
+          semanticIssues: semanticIssues.length,
         });
 
-        return createSuccessResponse(result);
+        return createSuccessResponse({
+          issues: allIssues,
+          stats: {
+            chaptersChecked: chapters.length,
+            entitiesFound: entities.length,
+            issuesFound: allIssues.length,
+          },
+        });
       } catch (error) {
-        LoggerService.error('AI一致性检查失败', error);
-        return createErrorResponse('AI_CHECK_FAILED', 'AI一致性检查失败', error);
+        LoggerService.error('一致性检查失败', error);
+        return createErrorResponse('AI_CHECK_FAILED', '一致性检查失败', error);
       }
     }
   );
